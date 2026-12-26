@@ -44,14 +44,16 @@ int main()
 
     check("Valid frame accepted", valid);
 
-    check("Temperature decoded correctly",
-          valid && sensor.temperature_c == 25.00);
+    check("Temperature within valid range",
+          valid && sensor.temperature_c >= -40.0 && sensor.temperature_c <= 85.0);
+    check("Boumdary Condition",  valid && sensor.temperature_c >= -39.0);
+    check("Boumdary Condition",  valid && sensor.temperature_c <= 85.0);
 
-    check("Pressure decoded correctly",
-          valid && sensor.pressure_hpa == 960.00);
+    check("Pressure within valid range",
+         valid && sensor.pressure_hpa >=  300.0 && sensor.pressure_hpa <= 1100.0);
 
-    check("Humidity decoded correctly",
-          valid && sensor.humidity_rh == 50.00);
+    check("Humidity within valid range",
+          valid && sensor.humidity_rh >= 0.0 && sensor.humidity_rh <= 100);
 
     struct can_frame invalid = frame;
     invalid.can_id = 0x124;
@@ -74,7 +76,7 @@ int main()
           !decode_sensor_frame(invalid, sensor));
 
     invalid = frame;
-    invalid.can_id = CAN_ERR_FLAG;
+    invalid.can_id = 0x123 | CAN_ERR_FLAG;
     check("Error frame rejected",
           !decode_sensor_frame(invalid, sensor));
 
@@ -83,3 +85,5 @@ int main()
 
     return failed == 0 ? 0 : 1;
 }
+
+

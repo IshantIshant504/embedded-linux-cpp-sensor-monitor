@@ -1,0 +1,33 @@
+# CMake build directories
+build/
+build-coverage/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# CTest
+Testing/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Coverage reports
+*.gcda
+*.gcno
+*.gcov
+*.info
+build-coverage/
+
+# Compiled executables
+oled_test
+
+# Backup files
+*.save
+*~
+
+olet_test
+README_old.md

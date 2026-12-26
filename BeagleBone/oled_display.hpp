@@ -116,25 +116,20 @@ public:
 
         for (std::size_t i = 0;
              i < sizeof(commands) / sizeof(commands[0]); ) {
-
             uint8_t command = commands[i++];
-
             if (!sendCommand(command)) {
                 return false;
             }
-
             // Commands with one parameter
             if (command == 0xD5 || command == 0xA8 ||
                 command == 0xD3 || command == 0x8D ||
                 command == 0x20 || command == 0xDA ||
                 command == 0x81 || command == 0xD9 ||
                 command == 0xDB) {
-
                 if (!sendCommand(commands[i++])) {
                     return false;
                 }
             }
-
             usleep(1000);
         }
 

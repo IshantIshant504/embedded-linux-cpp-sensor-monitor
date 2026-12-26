@@ -1,6 +1,5 @@
 
 #include "sensor_decoder.hpp"
-
 #include <cstdint>
 #include <cstring>
 
@@ -43,4 +42,5 @@ bool decode_sensor_frame(const struct can_frame& frame,
 
     return true;
 }
+
 

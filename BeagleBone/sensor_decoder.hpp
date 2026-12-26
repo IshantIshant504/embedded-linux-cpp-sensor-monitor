@@ -1,4 +1,3 @@
-
 #ifndef SENSOR_DECODER_HPP
 #define SENSOR_DECODER_HPP
 
